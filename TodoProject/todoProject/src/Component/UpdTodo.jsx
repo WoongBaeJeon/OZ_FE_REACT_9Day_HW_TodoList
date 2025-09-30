@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 function UpdTodo({ setTodo, id }) {
   const [inputValue, setInputValue] = useState("");

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 
-const useFetch = (url) => {
+const UseFetch = (url) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
 
   const fetchData = async () => {
     try {
@@ -12,8 +13,9 @@ const useFetch = (url) => {
       }
       const result = await res.json();
       setData(result);
-    } catch (error) {
-      setError(error.message);
+    } catch (err) {
+      setError(err?.message || String(err));
+      setData(null);
     } finally {
       setIsLoading(false);
     }
@@ -23,24 +25,7 @@ const useFetch = (url) => {
     fetchData();
   }, [url]);
 
-  return [isLoading, data];
+  return [isLoading, data, error];
 };
 
-function Advice() {
-  const [isLoading, data] = useFetch(
-    "https://korean-advice-open-api.vercel.app/api/advice"
-  );
-
-  return (
-    <>
-      <h2>명언 타임</h2>
-      {!isLoading && (
-        <div className="advice">
-          {data.message} <br /> - {data.author} -
-        </div>
-      )}
-    </>
-  );
-}
-
-export default Advice;
+export default UseFetch;

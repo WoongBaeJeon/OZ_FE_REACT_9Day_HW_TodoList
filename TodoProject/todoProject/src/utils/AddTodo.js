@@ -8,6 +8,7 @@ function AddTodo(setTodo, inputRef) {
     alert("추가할 할 일을 입력해주세요");
   } else {
     setTodo((prev) => [...prev, newTodo]);
+    inputRef.current.value = "";
   }
   // console.log(inputAddRef.current.value);
   // console.log(newTodo);

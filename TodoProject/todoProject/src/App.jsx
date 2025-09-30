@@ -1,7 +1,8 @@
-import TodoList from "../Component/TodoList";
-import NowTime from "../Component/NowTime";
-import Advice from "../Component/Advice";
-import StopWatch from "../Component/StopWatch";
+import TodoList from "./Component/TodoList";
+import NowTime from "./Component/NowTime";
+import Advice from "./Component/Advice";
+import StopWatch from "./Component/StopWatch";
+
 import "./App.css";
 
 function App() {
